@@ -37,7 +37,8 @@ export default class Buscador extends Component {
         })
     }
 
-    filtrarPorNombre = () => {
+    filtrarPorNombre = (event) => {
+        event.preventDefault();
         let nombreJugador = this.cajaJugador.current.value;
         let request = "api/Jugadores/BuscarJugadores/" + nombreJugador;
         axios.get(this.url + request).then(response => {
@@ -53,8 +54,7 @@ export default class Buscador extends Component {
         <form>
             <label>Nombre de jugador</label><br/>
             <input type="text" ref={this.cajaJugador}/><br/>
-            <button onClick={this.filtrarPorNombre}>
-                
+            <button type="button" onClick={this.filtrarPorNombre}>
                 Buscar jugadores nombre</button><br/>
             <label>Seleccione equipo</label><br/>
             <select ref={this.selectEquipo}>
@@ -68,10 +68,14 @@ export default class Buscador extends Component {
                     })
                 }
             </select><br/>
-            <button onClick={this.equiposSeleccionado}>Buscar jugadores equipo</button>
+            <button type="button" onClick={this.equiposSeleccionado}>Buscar jugadores equipo</button>
             {
                 this.state.equiposeleccionado &&
-                <Jugadores nombre={this.state.jugadorSeleccionado} idEquipo={this.state.equiposeleccionado} />
+                <Jugadores idEquipo={this.state.equiposeleccionado} />
+            }
+            {
+                this.state.jugadorSeleccionado &&
+                <Jugadores jugadorEncontrado={this.state.jugadorSeleccionado} />
             }
         </form>
       </div>

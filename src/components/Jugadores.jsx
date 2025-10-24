@@ -29,15 +29,24 @@ export default class Jugadores extends Component {
     }
 
     componentDidMount = () => {
-        this.loadJugadores();
-        if (this.props.nombre) {
-            this.loadJugadoresPorNombre();
+        if (this.props.idEquipo) {
+            this.loadJugadores();
+        }
+        if (this.props.jugadorEncontrado) {
+            this.setState({
+                jugadores: this.props.jugadorEncontrado
+            });
         }
     }
 
     componentDidUpdate = (oldProps) => {
-        if (oldProps.idEquipo !== this.props.idEquipo) {
+        if (oldProps.idEquipo !== this.props.idEquipo && this.props.idEquipo) {
             this.loadJugadores();
+        }
+        if (oldProps.jugadorEncontrado !== this.props.jugadorEncontrado && this.props.jugadorEncontrado) {
+            this.setState({
+                jugadores: this.props.jugadorEncontrado
+            });
         }
     }
     render() {
